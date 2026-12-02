@@ -30,41 +30,64 @@
       <section id="examples" class="section"><h2>Examples of requests</h2><h3>Token verification</h3><pre>curl -H "Authorization: Bearer YOUR_TOKEN" "https://chat.lbs.su/bot-api.php?method=getMe"</pre><h3>Receiving messages</h3><pre>curl -H "Authorization: Bearer YOUR_TOKEN" "https://chat.lbs.su/bot-api.php?method=getUpdates&amp;offset=0"</pre><h3>Sending a reply</h3><pre>curl -X POST -H "Authorization: Bearer YOUR_TOKEN" -H "Content-Type: application/json" -d '{"chat_id":123,"text":"Hello!"}' "https://chat.lbs.su/bot-api.php?method=sendMessage"</pre><p><code>chat_id</code> can be taken from the field <code>message.chat.id</code> answer <code>getUpdates</code>. Start the survey with a pause between requests.</p></section>
       <section class="section"><h2>Examples of new functions</h2><p>Webhook: send using <code>setWebhook</code> JSON <code>{"url":"https://example.com/hook","secret_token":"my-secret"}</code>. Accept POST with object <code>message</code> or <code>callback_query</code>; check the title <code>X-Telegram-Bot-Api-Secret-Token</code> and answer HTTP 2xx.</p><pre>curl -H "Authorization: Bearer YOUR_TOKEN" -F "chat_id=123" -F "document=@photo.png" "https://chat.lbs.su/bot-api.php?method=sendDocument"</pre><p>Inline-buttons are transferred to the field <code>reply_markup</code>:</p><pre>{"inline_keyboard":[[{"text":"Done","callback_data":"done"},{"text":"Website","url":"https://example.com"}]]}</pre><p>Respond to pressing using the method <code>answerCallbackQuery</code>, passing <code>callback_query_id</code> and <code>text</code>.</p></section><section class="section"><h2>Regular bot keyboard</h2><p>Transfer to <code>sendMessage.reply_markup</code> object <code>{"keyboard":[[{"text":"Help"},{"text":"Profile"}]],"resize_keyboard":true}</code>. Buttons will appear above the input field; clicking will send the text of the selected button to the bot. For a one-time keyboard, specify <code>one_time_keyboard:true</code>, and for a hint — <code>input_field_placeholder</code>. You can remove buttons by sending a message to <code>{"remove_keyboard":true}</code>.</p></section><section id="limits" class="section"><h2>Delivery and compatibility</h2><p>The bot sees new messages only in chats where it was added. You can choose a short survey <code>getUpdates</code> or <code>setWebhook</code> with public HTTPS-address. Webhook sends JSON via cURL upon request; for repetitions in the absence of new requests, run <code>php tools/bot-webhook-worker.php</code> by cron. Secret title <code>X-Telegram-Bot-Api-Secret-Token</code> supported.</p><p>Files - up to 8 MB, total bot limit - 200 MB. Inline-buttons support HTTPS-link and <code>callback_data</code>. The methods listed above are implemented, but fully compatible with all methods Telegram Bot API, including payments and stickers, not yet available. After moving to a new queue, old messages are not reissued.</p></section>
       <section id="temporary-sites" class="section"><h2>Temporary sites for 10 minutes</h2><p>A bot can publish an isolated project using the <code>createTemporarySite</code>. Pass on <code>owner_user_id</code>, name and object <code>files</code>. The answer contains HTTPS-link of the form <code>/apis/bots/pages/temps/sites/30_CHARACTERS/</code> and time of removal. Available HTML, CSS, JS, JSON, TXT, SVG and safe PHP-templates. free PHP-functions, network, database and file system are not available.</p><pre>curl -X POST -H "Authorization: Bearer YOUR_TOKEN" -H "Content-Type: application/json" -d '{"owner_user_id":123,"name":"Demo","files":{"index.html":"&lt;h1&gt;Hello&lt;/h1&gt;"}}' "https://chat.lbs.su/bot-api.php?method=createTemporarySite"</pre><p>List: <code>getTemporarySites?owner_user_id=123</code>. Early removal: <code>deleteTemporarySite</code> with fields <code>owner_user_id</code> and <code>site_id</code>. Limitation of one project: 20 files and 1 MiB; the number of consecutive publications is not limited.</p></section>
-    <section id="captcha-api" class="section"><h2>CAPTCHA API для сайтов и ботов</h2>
-<p>Создание возвращает <strong>только номер каптчи</strong>: <code>{"captcha_id":"123456789012345678901234567890"}</code>. Правильный ответ, хеш и изображение в JSON не выдаются. Номер — строка из 30 цифр, не JavaScript Number.</p>
-<p><a class="button primary" href="apis/captcha/3hrdparty/manage.php">Создать ключ для сайта</a> Войдите в LChat. Секрет показывается один раз; его можно отозвать. Ключ хранится только на сервере вашего сайта.</p>
-<h3>Сервер сайта</h3><pre>POST /apis/captcha/3hrdparty/index.php?action=create
-Authorization: Bearer lcc_ВАШ_СЕКРЕТ
+    <section id="captcha-api" class="section"><h2>CAPTCHA API: CaptchaSecret и CaptchaKey</h2>
+<p><a class="button primary" href="apis/captcha/3hrdparty/manage.php">Добавить и подтвердить сайт</a></p><p><strong>CaptchaSecret</strong> — постоянный секрет подтверждённого сайта. Он показывается один раз и хранится только на вашем сервере. <strong>CaptchaKey</strong> — временный ключ одной картинки, действует 10 минут. Ни один запрос не возвращает правильный ответ.</p>
+<h3>Подтверждение домена</h3><p>Войдите в LChat, добавьте домен в кабинете и выберите один из двух способов:</p><ol><li><strong>Файл:</strong> скачайте готовый <code>lchat-captcha-verification.txt</code> и разместите по адресу <code>https://ВАШ_ДОМЕН/.well-known/lchat-captcha-verification.txt</code>. Нужен HTTPS со статусом 200, без перенаправлений. Затем нажмите «Подтвердить файлом».</li><li><strong>DNS:</strong> добавьте TXT-запись <code>_lchat-captcha.ВАШ_ДОМЕН</code> со значением из кабинета и нажмите «Подтвердить DNS».</li></ol><p>Подтверждается точное имя хоста; www и другие поддомены добавляются отдельно. После успешной проверки выдаётся CaptchaSecret. Его можно отозвать удалением сайта; повторное подтверждение заменяет секрет.</p>
+<h3>Создание</h3><pre>POST /apis/captcha/3hrdparty/index.php?action=create
+Content-Type: application/json
+X-Captcha-Secret: lcs_СЕКРЕТ_САЙТА
+
+{"supports_cyrillic":true}
+
+Ответ:
+{"image_url":"https://chat.lbs.su/apis/captcha/3hrdparty/imgs/imgНОМЕР","CaptchaKey":"ВРЕМЕННЫЙ_КЛЮЧ"}</pre><p>Вместо заголовка разрешено поле <code>CaptchaSecret</code> в POST JSON или форме. Секрет сайта не передавайте в URL или браузерный JavaScript. Картинка возвращается отдельной ссылкой, без ответа.</p>
+<h3>Проверка</h3><pre>POST /apis/captcha/3hrdparty/index.php?action=verify
+X-Captcha-Secret: lcs_СЕКРЕТ_САЙТА
 Content-Type: application/json
 
-{"supports_cyrillic":true}</pre><p>Картинка хранится и доступна отдельно: <code>https://chat.lbs.su/apis/captcha/3hrdparty/imgs/imgНОМЕР</code>. Для вставки с подсказкой языка и авторством: <code>/apis/captcha/3hrdparty/view.php?id=НОМЕР</code>. Срок — 10 минут.</p>
-<pre>POST /apis/captcha/3hrdparty/index.php?action=verify
-Authorization: Bearer lcc_ВАШ_СЕКРЕТ
+{"CaptchaKey":"ВРЕМЕННЫЙ_КЛЮЧ","answer":"ABCDEF"}
+
+Ответ: {"verified":true}</pre><p>Неверная или уже использованная каптча: <code>{"verified":false}</code>. Каждая попытка расходует каптчу. Разрешайте защищённое действие только после успешной проверки вашим сервером. Ключ другой каптчи, выданный другому сайту, не подойдёт.</p>
+<h3>Recreate</h3><pre>POST /apis/captcha/3hrdparty/index.php?action=recreate
+X-Captcha-Secret: lcs_СЕКРЕТ_САЙТА
 Content-Type: application/json
 
-{"captcha_id":"123456789012345678901234567890","answer":"ABCDEF"}
+{"CaptchaKey":"ПРЕЖНИЙ_КЛЮЧ"}
 
-Ответ: {"verified":true}</pre><p>Неверный, просроченный, использованный или чужой номер: <code>{"verified":false}</code>. Каждая попытка расходует каптчу. Повторять защищённое действие разрешайте только после успешной серверной проверки. Клиентскому «успешно» доверять нельзя.</p>
-<h3>Вставка в форму</h3><pre>&lt;div id="captcha"&gt;&lt;/div&gt;
+Ответ: {"image_url":"НОВАЯ_ССЫЛКА","CaptchaKey":"НОВЫЙ_КЛЮЧ"}</pre><p>Прежний ключ и картинка становятся недействительны. Если он уже использован или истёк, вызывайте create.</p>
+<h3>Вставка в сайт</h3><pre>&lt;div id="captcha"&gt;&lt;/div&gt;
 &lt;script src="https://chat.lbs.su/apis/captcha/3hrdparty/widget.js"&gt;&lt;/script&gt;
 &lt;script&gt;
 LChatCaptcha.mount('#captcha', {
   createUrl: '/captcha-create.php',
   csrfToken: 'CSRF_ВАШЕГО_САЙТА'
 });
-&lt;/script&gt;</pre><p><code>/captcha-create.php</code> — ваш серверный обработчик: проверяет CSRF, вызывает <code>action=create</code> с секретом и возвращает JSON с номером. Виджет добавляет поля <code>captcha_id</code> и <code>captcha_answer</code> и кнопку обновления. Передайте ответ как <code>answer</code> при серверной проверке. Для замены можно передать <code>previous_id</code>; прежняя каптча того же ключа станет недействительна.</p>
-<h3>Боты</h3><p>Используйте обычный токен бота в <code>Authorization: Bearer</code>. Все три метода требуют POST:</p><pre>bot-api.php?method=createCaptcha
-{}
-→ {"ok":true,"result":{"captcha_id":"..."}}
+&lt;/script&gt;</pre><p>Ваш <code>/captcha-create.php</code> проверяет CSRF, добавляет CaptchaSecret на сервере и передаёт create/recreate в API. Виджет показывает картинку и обновление, добавляет поля <code>CaptchaKey</code> и <code>answer</code>. CaptchaSecret в браузере отсутствует.</p>
+<h3>Боты</h3><p>Бот использует свой обычный API-токен вместо CaptchaSecret. POST-методы <code>createCaptcha</code> и <code>sendCaptcha</code> (с chat_id) возвращают <code>image_url</code> и <code>CaptchaKey</code> внутри result. <code>checkCaptcha</code> принимает CaptchaKey и answer. <code>recreateCaptcha</code> принимает прежний CaptchaKey и возвращает новую пару. Номера привязывайте к пользователю/чату на стороне бота. Бот и сайт не могут проверить или заменить чужую каптчу.</p></section>
+<section id="captcha-grid" class="section"><h2>Каптча с картинками · HTML-вставка</h2><p>Выбор картинок в сетке 3×3. Задание, расположение и варианты иконок генерируются заново: чашки, звёзды, сердца, ёлки, котики, рыбки, цветы, домики и зонтики. Решение проверяется сервером и не передаётся в HTML или JSON.</p>
+<pre>&lt;div data-lchat-captcha
+     data-type="grid"
+     data-create-url="/captcha.php"
+     data-verify-url="/captcha.php"
+     data-csrf="CSRF_ВАШЕГО_САЙТА"&gt;&lt;/div&gt;
+&lt;script defer src="https://chat.lbs.su/apis/captcha/3hrdparty/widget.js?v=grid1"&gt;&lt;/script&gt;</pre>
+<p><code>/captcha.php</code> — обработчик на вашем сервере, который добавляет CaptchaSecret и передаёт запросы в API. Ключ в HTML не вставляется. Готовый мини-сайт содержит такой обработчик.</p><pre>POST /apis/captcha/3hrdparty/index.php?action=create
+X-Captcha-Secret: lcs_СЕКРЕТ
+Content-Type: application/json
 
-bot-api.php?method=sendCaptcha
-{"chat_id":123}
-→ Бот отправляет ссылку на картинку с кнопкой.
-→ API возвращает только captcha_id в result.
+{"type":"grid"}
 
-bot-api.php?method=checkCaptcha
-{"captcha_id":"...","answer":"ABCDEF"}
-→ {"ok":true,"result":{"verified":true}}</pre><p>Храните номер для конкретного пользователя/чата на стороне бота. Получив ответ пользователя, проверьте его методом <code>checkCaptcha</code>. Чужой бот или ключ не могут подтвердить или израсходовать вашу каптчу. Правильный ответ не возвращается ни одним методом.</p><p>Лимиты: 60 созданий за 5 минут и до 60 активных каптч на ключ/бота; общий лимит по IP — 120 за 5 минут. Просроченные картинки удаляет планировщик LChat и последующие запросы создания. Отдельный процесс для API не нужен.</p></section>
+Ответ:
+{"image_url":"ССЫЛКА_НА_PNG","CaptchaKey":"ВРЕМЕННЫЙ_КЛЮЧ",
+ "type":"grid","prompt":"Выберите все чашки"}</pre><p>Для букв используйте <code>type:"text"</code>. Для случайного выбора между буквами и картинками — <code>type:"random"</code>. В режиме grid само задание всегда случайное.</p>
+<pre>POST .../index.php?action=verify
+X-Captcha-Secret: lcs_СЕКРЕТ
+Content-Type: application/json
+
+{"CaptchaKey":"ВРЕМЕННЫЙ_КЛЮЧ","answer":[1,4,9]}
+
+Ответ: {"verified":true}</pre><p>Номера клеток — от 1 до 9, слева направо, сверху вниз. Разрешена и строка <code>"1,4,9"</code> для обычных HTML-форм. Кнопка «Другое задание» вызывает recreate и аннулирует прежний ключ. Можно передать type при recreate; без него сохраняется тип прежнего задания.</p><p>После успешной проверки обработчик вашего сайта должен сохранить результат в серверной сессии и использовать один раз для защищённого действия. Событие браузера <code>lchat-captcha-verified</code> и зелёная надпись не являются серверным разрешением. Неверный ответ тоже расходует каптчу. Боты используют те же type и answer в createCaptcha, sendCaptcha, checkCaptcha и recreateCaptcha.</p></section>
+
 </main></div>
   </div><footer class="footer"><div class="shell">LChat · <a href="index.php">Return to messenger</a></div></footer>
 </body>
