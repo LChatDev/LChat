@@ -6,6 +6,7 @@
   const root = document.documentElement;
   const KEY = 'lchat-lx-theme';
   const THEMES = [
+    ['lena', 'Lena', '#eef8ff'],
     ['aurora', 'Aurora', '#0b0f2e'],
     ['retro', 'Retro', '#050805'],
     ['minimal', 'Glass', '#F4F2FB'],
@@ -20,6 +21,9 @@
     ['telegram', 'LChatClassic', null]
   ];
   const ORIGINAL = ['pixel', 'telegram'];
+  const requestedTheme = new URLSearchParams(location.search).get('theme');
+  if (THEMES.some(t => t[0] === requestedTheme)) { try { localStorage.setItem(KEY, requestedTheme); } catch (_) {} }
+  if (THEMES.some(t => t[0] === requestedTheme)) { const url = new URL(location.href); url.searchParams.delete('theme'); history.replaceState(history.state, '', url); }
   /* «Pixel” and «LChatClassic» — native site skins (key lchat-skin, attribute data-pixel-theme) */
   const skin = () => { try { return localStorage.getItem('lchat-skin') === 'telegram' ? 'telegram' : 'pixel'; } catch (_) { return 'pixel'; } };
   const get = () => {
