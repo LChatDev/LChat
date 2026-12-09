@@ -63,3 +63,11 @@ GET /bot-api.php?method=getMessage&chat_id=123&message_id=456
 POST /bot-api.php?method=setMessageReaction
 {"chat_id":123,"message_id":456,"emoji":"👍"}
 ```
+
+## Tickets and gifts
+
+`getBotBalance` (GET) reads the bot wallet. `getTransactionLog` (GET, optional `limit`) lists its gift purchases. `getAvailableGifts` (GET) returns the gift catalogue, and `getUserGifts` (GET, `user_id`) lists gifts of an accessible user. `sendGift` (POST, `gift`, `recipient`, `nonce`) spends the bot's own tickets to send a gift to an accessible user; `nonce` must be a unique 48-character hexadecimal string.
+
+`transferTickets` (POST, `user_id`, `amount`, `nonce`) transfers 1–1,000,000 tickets from the bot's wallet to an accessible user; retrying the same 48-hex-character nonce does not debit twice. A bot owner can transfer their own tickets to their bot through `@BotCreator` with `/transferTickets @botname 100`. Only site administrators may mint or set bot balances using `/grantTickets` and `/setBalance`.
+
+The proposed Premium price is 400 tickets (`getPremiumPrice` returns `available: false`). Premium is not yet implemented: `getPremiumStatus`, `purchasePremium`, and `giftPremium` return HTTP 501 and never debit tickets. The wallet `verified` field is **not** a Premium entitlement.
