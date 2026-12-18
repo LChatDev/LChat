@@ -10,6 +10,7 @@
     ['aurora', 'Aurora', '#0b0f2e'],
     ['retro', 'Retro', '#050805'],
     ['minimal', 'Glass', '#F4F2FB'],
+    ['unslop-minimal', 'Minimal', '#141415'],
     ['xp', 'Windows XP', '#0058EE'],
     ['vk2010', 'VK 2010', '#45688E'],
     ['sakura', 'Sakura', '#F48FB1'],

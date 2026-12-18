@@ -1,0 +1,322 @@
+/* Unslop Minimal: flat graphite surfaces, restrained brass and tactile controls. */
+:root:root[data-lx="unslop-minimal"] {
+  color-scheme: dark;
+  --lx-font: system-ui, "Segoe UI", sans-serif;
+  --lx-head: var(--lx-font);
+  --lx-bg: #141415;
+  --lx-side: #101011;
+  --lx-side-line: #2a2a2c;
+  --lx-header: #19191b;
+  --lx-panel: #19191b;
+  --lx-panel-line: #37373b;
+  --lx-text: #ededed;
+  --lx-muted: #a5a5aa;
+  --lx-accent: #d4b87b;
+  --lx-accent-2: var(--lx-accent);
+  --lx-hover: #1d1d1f;
+  --lx-sel: #252421;
+  --lx-sel-text: var(--lx-text);
+  --lx-in: #1c1c1e;
+  --lx-in-text: var(--lx-text);
+  --lx-in-line: #2f2f32;
+  --lx-out: #2c2922;
+  --lx-out-text: var(--lx-text);
+  --lx-out-meta: #b6afa1;
+  --lx-input: #101011;
+  --lx-input-line: #38383c;
+  --lx-badge: #d4b87b;
+  --lx-badge-text: #191711;
+  --lx-btn: linear-gradient(180deg, #38383a 0%, #29292b 52%, #222224 100%);
+  --lx-btn-text: #ededed;
+  --lx-date: transparent;
+  --lx-date-text: var(--lx-muted);
+  --lx-r: 6px;
+  --lx-r-bubble: 8px;
+  --lx-r-small: 4px;
+  --lx-r-av: 8px;
+  --lx-blur: none;
+  --lx-shadow: none;
+  --lx-drawer-head: #19191b;
+
+  --unslop-button-hover: linear-gradient(180deg, #434345, #303032 55%, #29292b);
+  --unslop-button-pressed: linear-gradient(180deg, #222224, #2c2c2e);
+  --unslop-button-edge: #ffffff26;
+  --unslop-button-shadow: inset 0 1px #ffffff26, inset 0 -1px #00000066, 0 1px 3px #0005;
+  --unslop-focus: #d4b87b;
+
+  /* Bridge existing variables used by mobile screens, menus, composer, and calls. */
+  --bg: var(--lx-bg);
+  --panel: var(--lx-panel);
+  --surface: var(--lx-panel);
+  --panel2: #262628;
+  --line: var(--lx-panel-line);
+  --text: var(--lx-text);
+  --muted: var(--lx-muted);
+  --accent: var(--lx-accent);
+  --green: #94bda4;
+  --danger: #f0a19d;
+  --tg-bg: var(--lx-bg);
+  --tg-panel: var(--lx-panel);
+  --tg-raised: var(--panel2);
+  --tg-hover: var(--lx-hover);
+  --tg-active: var(--lx-sel);
+  --tg-text: var(--lx-text);
+  --tg-muted: var(--lx-muted);
+  --tg-accent: var(--lx-accent);
+  --tg-accent-strong: var(--lx-accent);
+  --tg-in: var(--lx-in);
+  --tg-out: var(--lx-out);
+  --tg-pattern: 0;
+  --wa-active: var(--lx-sel);
+  --wa-border: var(--lx-side-line);
+  --wa-menu: var(--lx-panel);
+  --lc-line: var(--lx-panel-line);
+}
+.lx-swatch-unslop-minimal {
+  background: linear-gradient(90deg, #101011 0 38%, #28282a 38% 82%, #d4b87b 82%);
+}
+
+:root[data-lx="unslop-minimal"] #messenger {
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 761px) {
+  :root[data-lx="unslop-minimal"] #messenger {
+    grid-template-columns: clamp(264px, 26vw, 338px) minmax(0, 1fr);
+  }
+  :root:root[data-lx="unslop-minimal"] #messenger .chat-header #mobile-back {
+    display: none !important;
+  }
+  :root[data-lx="unslop-minimal"] #messenger #messages {
+    padding-inline: clamp(24px, 4vw, 56px);
+  }
+}
+:root:root[data-lx="unslop-minimal"] .conversation::before {
+  display: none !important;
+}
+:root:root[data-lx="unslop-minimal"] #messenger :is(.sidebar,.chat-header,.composer,.mobile-nav),
+:root:root[data-lx="unslop-minimal"] .auth-box {
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+:root:root[data-lx="unslop-minimal"] #messenger :is(.chat-header,.composer) {
+  border-radius: 0 !important;
+}
+:root:root[data-lx="unslop-minimal"] #messenger .chat-header {
+  min-height: 60px;
+  background: var(--lx-header) !important;
+  margin-inline: 0 !important;
+}
+:root:root[data-lx="unslop-minimal"] #messenger .sidebar-header {
+  gap: 8px !important;
+  padding-inline: 16px !important;
+}
+:root:root[data-lx="unslop-minimal"] #messenger .sidebar-header h1 {
+  font-size: 20px;
+  letter-spacing: -.025em;
+  font-weight: 580;
+}
+:root:root[data-lx="unslop-minimal"] #messenger .search-box {
+  background: var(--lx-panel) !important;
+  border-color: var(--lx-panel-line) !important;
+}
+:root:root[data-lx="unslop-minimal"] #messenger .search-box:focus-within {
+  border-color: var(--unslop-focus) !important;
+  box-shadow: none;
+}
+:root:root[data-lx="unslop-minimal"] .chat-row.selected {
+  box-shadow: inset 2px 0 var(--lx-accent);
+}
+:root:root[data-lx="unslop-minimal"] .chat-row :is(.chat-row-name,.chat-row-preview) {
+  letter-spacing: normal;
+}
+:root:root[data-lx="unslop-minimal"] .avatar.violet { background: #383442 !important; }
+:root:root[data-lx="unslop-minimal"] .avatar.mint { background: #293b34 !important; }
+:root:root[data-lx="unslop-minimal"] .avatar.peach { background: #47382f !important; }
+:root:root[data-lx="unslop-minimal"] .avatar.blue { background: #2e3946 !important; }
+:root:root[data-lx="unslop-minimal"] .avatar.group { background: #353537 !important; }
+
+:root:root[data-lx="unslop-minimal"] #messenger .message.mine .message-bubble {
+  border-color: #494130 !important;
+}
+:root:root[data-lx="unslop-minimal"] #messenger .message-bubble {
+  animation: none !important;
+  box-shadow: none;
+}
+:root:root[data-lx="unslop-minimal"] #messenger .message-date {
+  border: 0;
+  font-size: 12px;
+}
+:root:root[data-lx="unslop-minimal"] #messenger .message-bubble :is(.message-text,.message-file-meta) {
+  color: inherit !important;
+}
+:root:root[data-lx="unslop-minimal"] #messenger .message-text a {
+  color: var(--lx-accent) !important;
+  text-underline-offset: .15em;
+}
+:root:root[data-lx="unslop-minimal"] #messenger .composer {
+  background: var(--lx-panel) !important;
+  border: 0 !important;
+  border-top: 1px solid var(--lx-panel-line) !important;
+  border-radius: 0 !important;
+  gap: 8px !important;
+  margin-inline: 0 !important;
+  padding-inline: 16px !important;
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
+:root:root[data-lx="unslop-minimal"] #messenger .composer :is(.lce-editor,textarea) {
+  background: var(--lx-input) !important;
+  color: var(--lx-text) !important;
+  border: 1px solid var(--lx-input-line) !important;
+  border-radius: 6px !important;
+  padding: 8px 10px;
+}
+:root:root[data-lx="unslop-minimal"] #messenger .composer :is(.lce-editor,textarea):focus {
+  border-color: var(--unslop-focus) !important;
+}
+
+/* Depth sits on push-buttons, not on the wallpaper or the conversation. */
+:root:root:root[data-lx="unslop-minimal"] :is(button.primary,#auth #auth-submit,#new-chat,#voice-record,.send-button,.older-button,#lhost-appearance :is(.lh-appearance-save,.lh-appearance-cancel)),
+:root:root[data-lx="unslop-minimal"] #messenger :is(#main-menu,.chat-actions :is(.icon-button,.tools-chat-button),#composer :is(#attach-file,.lce-toggle,.tools-schedule-button)) {
+  background: var(--lx-btn) !important;
+  color: var(--lx-btn-text) !important;
+  border: 1px solid var(--unslop-button-edge) !important;
+  border-radius: 6px !important;
+  box-shadow: var(--unslop-button-shadow) !important;
+  transform: none !important;
+  transition: background-color .12s, border-color .12s, box-shadow .12s;
+}
+:root:root:root[data-lx="unslop-minimal"] :is(button.primary,#auth #auth-submit,#new-chat,#voice-record,.send-button,.older-button,#lhost-appearance :is(.lh-appearance-save,.lh-appearance-cancel)):hover:not(:disabled),
+:root:root[data-lx="unslop-minimal"] #messenger :is(#main-menu,.chat-actions :is(.icon-button,.tools-chat-button),#composer :is(#attach-file,.lce-toggle,.tools-schedule-button)):hover:not(:disabled) {
+  background: var(--unslop-button-hover) !important;
+}
+:root:root:root[data-lx="unslop-minimal"] :is(button.primary,#auth #auth-submit,#new-chat,#voice-record,.send-button,.older-button,#lhost-appearance :is(.lh-appearance-save,.lh-appearance-cancel)):active:not(:disabled),
+:root:root[data-lx="unslop-minimal"] #messenger :is(#main-menu,.chat-actions :is(.icon-button,.tools-chat-button),#composer :is(#attach-file,.lce-toggle,.tools-schedule-button)):active:not(:disabled) {
+  background: var(--unslop-button-pressed) !important;
+  box-shadow: inset 0 2px 4px #0008 !important;
+}
+:root:root[data-lx="unslop-minimal"] :is(#messenger,#auth,#weba-menu,#lhost-appearance,#modal) :is(button,a,input,select,textarea,[tabindex]):focus-visible {
+  outline: 2px solid var(--unslop-focus) !important;
+  outline-offset: 2px;
+}
+:root:root[data-lx="unslop-minimal"] .composer :is(button.primary,.send-button)::before,
+:root:root[data-lx="unslop-minimal"] button.primary::before {
+  display: none;
+}
+:root:root[data-lx="unslop-minimal"] #messenger :is(#new-chat,.send-button),
+:root:root[data-lx="unslop-minimal"] #lhost-appearance .lh-appearance-save {
+  color: var(--lx-accent) !important;
+}
+:root:root[data-lx="unslop-minimal"] #messenger :is(.chat-actions .icon-button,#composer .icon-button,#composer .lce-toggle) {
+  flex-shrink: 0;
+}
+:root:root[data-lx="unslop-minimal"] #messenger .tools-chat-button,
+:root:root[data-lx="unslop-minimal"] #messenger .tools-schedule-button {
+  padding: 0 8px;
+  min-height: 36px;
+  white-space: nowrap;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+:root:root[data-lx="unslop-minimal"] #messenger .mobile-nav {
+  border-width: 1px 0 0 !important;
+}
+:root:root[data-lx="unslop-minimal"] #messenger .mobile-nav-item::before {
+  display: none;
+}
+:root:root[data-lx="unslop-minimal"] #messenger .mobile-nav-item.active {
+  background: transparent !important;
+  box-shadow: inset 0 2px var(--lx-accent);
+}
+:root:root[data-lx="unslop-minimal"] #messenger .mobile-screen {
+  color: var(--lx-text) !important;
+  background: var(--lx-bg) !important;
+}
+:root:root[data-lx="unslop-minimal"] #messenger .mobile-screen :is(.mobile-screen-card,.mobile-screen-row,.mobile-row-icon) {
+  border-radius: 6px !important;
+}
+:root:root[data-lx="unslop-minimal"] #auth.auth-layout,
+:root:root[data-lx="unslop-minimal"] #auth .auth-side {
+  background: var(--lx-bg) !important;
+}
+:root:root[data-lx="unslop-minimal"] #auth .brand-mark {
+  background: var(--panel2) !important;
+  color: var(--lx-accent) !important;
+  border: 1px solid var(--lx-panel-line);
+  border-radius: 6px;
+  animation: none;
+  box-shadow: none;
+}
+:root:root[data-lx="unslop-minimal"] #auth input:not([type="checkbox"]) {
+  border-radius: 6px !important;
+  border-color: var(--lx-input-line) !important;
+  background: var(--lx-input) !important;
+}
+:root:root[data-lx="unslop-minimal"] :is(#modal,#lhost-appearance)::backdrop {
+  backdrop-filter: none;
+}
+:root:root:root[data-lx="unslop-minimal"][data-lhost-ui] #lhost-appearance {
+  border-radius: 10px !important;
+}
+:root:root:root[data-lx="unslop-minimal"][data-lhost-ui] :is(.lh-appearance-launch,.lh-appearance-icon,.lh-theme-card,.lh-theme-preview) {
+  border-radius: 6px !important;
+}
+
+@media (max-width: 760px) {
+  :root:root[data-lx="unslop-minimal"] #messenger .chat-header {
+    min-height: 56px;
+    padding-inline: 8px;
+    gap: 5px;
+  }
+  :root:root[data-lx="unslop-minimal"] #messenger .chat-header #chat-avatar {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+  }
+  :root:root[data-lx="unslop-minimal"] #messenger .chat-header #chat-details {
+    padding-inline: 2px;
+  }
+  :root:root[data-lx="unslop-minimal"] #messenger .chat-actions { gap: 3px; }
+  :root:root[data-lx="unslop-minimal"] #messenger .chat-actions :is(.icon-button,.tools-chat-button) {
+    width: 31px;
+    min-width: 31px;
+    padding: 0;
+  }
+  :root:root[data-lx="unslop-minimal"] #messenger :is(.tools-chat-button,.tools-schedule-button) {
+    /* Keep the original label in the accessibility tree. */
+    display: inline-grid;
+    place-content: center;
+    font-size: 0 !important;
+    padding: 0;
+  }
+  :root:root[data-lx="unslop-minimal"] #messenger .tools-schedule-button {
+    width: 38px;
+    min-width: 38px;
+  }
+  :root:root[data-lx="unslop-minimal"] #messenger :is(.tools-chat-button,.tools-schedule-button)::after {
+    content: "";
+    display: block;
+    width: 17px;
+    height: 17px;
+    background: currentColor;
+    mask: var(--unslop-control-icon) center / contain no-repeat;
+  }
+  :root:root[data-lx="unslop-minimal"] #messenger .tools-chat-button {
+    --unslop-control-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h16M4 12h16M4 18h16'/%3E%3Cpath d='M9 4v4m6 2v4m-5 2v4' stroke-width='3'/%3E%3C/svg%3E");
+  }
+  :root:root[data-lx="unslop-minimal"] #messenger .tools-schedule-button {
+    --unslop-control-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E");
+  }
+  :root:root[data-lx="unslop-minimal"] #messenger .composer { padding-inline: 8px !important; gap: 4px !important; }
+  :root:root[data-lx="unslop-minimal"] #messenger .composer :is(.lce-editor,textarea) { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:root[data-lx="unslop-minimal"].lx-switching *,
+  :root:root[data-lx="unslop-minimal"].lx-switching *::before,
+  :root:root[data-lx="unslop-minimal"] :is(#messenger,#weba-menu,#lhost-appearance,#modal) * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
